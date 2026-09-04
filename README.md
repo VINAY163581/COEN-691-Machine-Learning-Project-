@@ -43,7 +43,7 @@ The target column is `mag`, as defined in `data_schema/schema.yaml`. The ingesti
 1. **Data ingestion:** `push_data.py` loads the source CSV into MongoDB. `main.py` exports the MongoDB collection and creates feature-store, training, and test files.
 2. **Data validation:** `data_validation.py` checks required columns and uses a Kolmogorov-Smirnov test to produce a data-drift report.
 3. **Data transformation:** `data_transformation.py` converts numeric and datetime values, fills missing values, scales numeric columns, one-hot encodes categorical columns, and saves NumPy arrays and the preprocessing object.
-4. **Data visualization:** `data_visualization.py`, `run_visualization_only.py`, and `data_visualization.py` at the repository root generate distributions, correlation plots, scatter plots, pair plots, and box plots.
+4. **Data visualization:** `Earthquake_Magnitude_Estimation/components/data_visualization.py`, `run_visualization_only.py`, and `data_visualization.py` generate distributions, correlation plots, scatter plots, pair plots, and box plots.
 5. **Model training:** `model_trainer.py` compares nine regression models, calculates R2, MSE, RMSE, MAE, bias, and variance, selects the best model by test R2, and saves the trained estimator.
 6. **Interpretability:** SHAP summary plots are generated for supported tree-based models. `shap_feature_importance.py` provides additional feature-importance analysis.
 7. **Deployment:** `app.py` loads the saved preprocessor and model and exposes an interactive Streamlit prediction form.
@@ -211,69 +211,3 @@ The trained Random Forest model is deployed using Streamlit, enabling interactiv
 ## Note
 
 This model is for research and demonstration purposes. It performs best for well-instrumented regions and highlights limitations when predicting rare, extreme earthquakes with sparse observational data.
-
-# Earthquake Magnitude Estimation using Machine Learning
-
-_(Supervised Machine Learning Approach)_
-
-## 📌 Project Overview
-
-This project presents an end-to-end supervised machine learning pipeline for estimating earthquake magnitude using historical seismic data.  
-The system includes data ingestion, preprocessing, model training, evaluation, interpretability analysis, and deployment via a Streamlit web application.
-
----
-
-### 🎤 Presentation Slides
-
-🔗 **Presentation Link:**  
-https://liveconcordia-my.sharepoint.com/:p:/g/personal/ha_sola_live_concordia_ca/IQDOrgLyvsZQSIBdvpGkEbEsAVTqZvb45AHox6H25TQqRs4?e=xQbkWF
-
----
-
-### 🎥 Demo / Tool Video
-
-🔗 **Demo Video Link:**  
-https://drive.google.com/drive/folders/19xvg5ZLp-sWY_rz1jdPakZM57XEOTIo2?usp=sharing
-
-The demo video showcases:
-
-- The deployed Streamlit application
-- Real-time earthquake magnitude prediction using user-provided seismic parameters
-- Example real-world validation scenarios
-
----
-
-### 💻 Source Code (GitHub Repository)
-
-🔗 **GitHub Repository:**  
-https://github.com/VINAY163581/COEN-691-Machine_Learning_Project-.git
-
-This repository contains:
-
-- Modular ML pipeline implementation
-- Data preprocessing and feature engineering logic
-- Model training and evaluation scripts
-- SHAP-based interpretability analysis
-- Streamlit deployment code
-
----
-
-## 🚀 Deployment
-
-The trained Random Forest model is deployed using **Streamlit**, enabling interactive magnitude estimation through a user-friendly web interface.
-
----
-
-## 📊 Key Highlights
-
-- Evaluated **9 supervised regression models**
-- Selected **Random Forest** as the best-performing model
-- Achieved high predictive accuracy (R² ≈ 0.999)
-- Used **SHAP** for model interpretability
-- Demonstrated real-world applicability through deployment
-
----
-
-## 🧠 Note
-
-The model performs best for well-instrumented regions and highlights limitations when predicting rare, extreme earthquakes with sparse observational data.
